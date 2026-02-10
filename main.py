@@ -50,3 +50,15 @@ elif opcao == "2":
             print("Estado:", cliente["estado"])
         else:
             print("\nCliente não encontrado.")
+# OPÇÃO 3 - LISTAR
+elif opcao == "3":
+    if not clientes:
+        print("\nNenhum cliente cadastrado.")
+    else:
+        print("\n=== LISTA DE CLIENTES ===")
+        for id_cliente, dados in clientes.items():
+            print(f"\nID: {id_cliente}")
+            print("Nome:", dados["nome"])
+            print("Idade:", dados["idade"])
+            print("Cidade:", dados["cidade"])
+            print("Estado:", dados["estado"])
