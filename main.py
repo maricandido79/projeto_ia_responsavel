@@ -62,3 +62,34 @@ elif opcao == "3":
             print("Idade:", dados["idade"])
             print("Cidade:", dados["cidade"])
             print("Estado:", dados["estado"])
+# OPÇÃO 5 - ATUALIZAR CLIENTE
+elif opcao == "5":
+    if not clientes:
+        print("\nNenhum cliente cadastrado.")
+    else:
+        id_cliente = input("Digite o ID do cliente a atualizar: ")
+
+        if id_cliente in clientes:
+            cliente = clientes[id_cliente]
+
+            print("\nDeixe em branco para manter o valor atual.")
+
+            novo_nome = input(f"Nome ({cliente['nome']}): ")
+            nova_idade = input(f"Idade ({cliente['idade']}): ")
+            nova_cidade = input(f"Cidade ({cliente['cidade']}): ")
+            novo_estado = input(f"Estado ({cliente['estado']}): ")
+
+            if novo_nome:
+                cliente["nome"] = novo_nome
+            if nova_idade:
+                cliente["idade"] = nova_idade
+            if nova_cidade:
+                cliente["cidade"] = nova_cidade
+            if novo_estado:
+                cliente["estado"] = novo_estado
+
+            salvar_clientes(clientes)
+
+            print("\nCliente atualizado com sucesso!")
+        else:
+            print("\nCliente não encontrado.")
