@@ -1,12 +1,6 @@
-import json
-import os
+from utils import carregar_clientes, salvar_clientes
 
-# Carregar clientes
-if os.path.exists("clientes.json") and os.path.getsize("clientes.json") > 0:
-    with open("clientes.json", "r") as arquivo:
-        clientes = json.load(arquivo)
-else:
-    clientes = {}
+clientes = carregar_clientes()
 
 print("=== MENU ===")
 print("1 - Cadastrar cliente")
@@ -36,8 +30,7 @@ if opcao == "1":
         "estado": estado
     }
 
-    with open("clientes.json", "w") as arquivo:
-        json.dump(clientes, arquivo, indent=4, ensure_ascii=False)
+    salvar_clientes(clientes)
 
     print("\nCliente cadastrado com sucesso!")
     print("ID do cliente:", novo_id)
@@ -51,80 +44,9 @@ elif opcao == "2":
 
         if id_cliente in clientes:
             cliente = clientes[id_cliente]
-            print("\nCliente encontrado:")
-            print("Nome:", cliente["nome"])
+            print("\nNome:", cliente["nome"])
             print("Idade:", cliente["idade"])
             print("Cidade:", cliente["cidade"])
             print("Estado:", cliente["estado"])
         else:
             print("\nCliente não encontrado.")
-
-# OPÇÃO 3 - LISTAR
-elif opcao == "3":
-    if not clientes:
-        print("\nNenhum cliente cadastrado.")
-    else:
-        print("\n=== LISTA DE CLIENTES ===")
-        for id_cliente, cliente in clientes.items():
-            print(f"\nID: {id_cliente}")
-            print("Nome:", cliente["nome"])
-            print("Idade:", cliente["idade"])
-            print("Cidade:", cliente["cidade"])
-            print("Estado:", cliente["estado"])
-
-# OPÇÃO 4 - DELETAR
-elif opcao == "4":
-    if not clientes:
-        print("\nNenhum cliente cadastrado.")
-    else:
-        id_cliente = input("Digite o ID do cliente que deseja deletar: ")
-
-        if id_cliente in clientes:
-            confirm = input(
-                f"Tem certeza que deseja deletar {clientes[id_cliente]['nome']}? (s/n): "
-            )
-            if confirm.lower() == "s":
-                del clientes[id_cliente]
-                with open("clientes.json", "w") as arquivo:
-                    json.dump(clientes, arquivo, indent=4, ensure_ascii=False)
-                print("\nCliente deletado com sucesso!")
-            else:
-                print("\nOperação cancelada.")
-        else:
-            print("\nCliente não encontrado.")
-
-# OPÇÃO 5 - ATUALIZAR
-elif opcao == "5":
-    if not clientes:
-        print("\nNenhum cliente cadastrado.")
-    else:
-        id_cliente = input("Digite o ID do cliente que deseja atualizar: ")
-
-        if id_cliente in clientes:
-            cliente = clientes[id_cliente]
-
-            print("\nDeixe em branco para manter o valor atual")
-            nome = input(f"Nome ({cliente['nome']}): ")
-            idade = input(f"Idade ({cliente['idade']}): ")
-            cidade = input(f"Cidade ({cliente['cidade']}): ")
-            estado = input(f"Estado ({cliente['estado']}): ")
-
-            if nome:
-                cliente["nome"] = nome
-            if idade:
-                cliente["idade"] = idade
-            if cidade:
-                cliente["cidade"] = cidade
-            if estado:
-                cliente["estado"] = estado
-
-            with open("clientes.json", "w") as arquivo:
-                json.dump(clientes, arquivo, indent=4, ensure_ascii=False)
-
-            print("\nCliente atualizado com sucesso!")
-        else:
-            print("\nCliente não encontrado.")
-
-else:
-    print("\nOpção inválida.")
-
